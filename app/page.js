@@ -20,9 +20,10 @@ const projects = [
   {
     title: "Personal Portfolio",
     description:
-      "A responsive personal portfolio website showcasing my skills, education, projects and professional profile.",
+      "A responsive personal portfolio website showcasing my skills, education, certificates and projects.",
     technologies: ["Next.js", "React", "CSS"],
-    github: "https://github.com/rajsavant8448-design/raj_portfolio",
+    github:
+      "https://github.com/rajsavant8448-design/raj_portfolio",
   },
   {
     title: "React Application",
@@ -127,9 +128,10 @@ export default function Home() {
             <h2>Aspiring Full Stack Developer</h2>
 
             <p className="description">
-              I am a passionate fresher interested in web development and
-              modern technologies. I enjoy building responsive, user-friendly
-              and modern web applications using React, Next.js and JavaScript.
+              I am a passionate fresher interested in web development
+              and modern technologies. I enjoy building responsive,
+              user-friendly and modern web applications using React,
+              Next.js and JavaScript.
             </p>
 
             <div className="buttons">
@@ -180,23 +182,28 @@ export default function Home() {
           <h3>Hello! I'm Raj Savant 👋</h3>
 
           <p>
-            I am a fresher and an aspiring Full Stack Developer from Kolhapur,
-            Maharashtra.
+            I am a fresher and an aspiring Full Stack Developer from
+            Kolhapur, Maharashtra.
             <br /><br />
-            I am currently pursuing B.Com in Computer Application and
-            developing my technical skills in web development.
+
+            I am currently pursuing B.Com in Computer Application
+            and developing my technical skills in web development.
             <br /><br />
-            I have learned HTML, CSS, JavaScript, React, Next.js, Node.js and
-            PostgreSQL.
+
+            I have learned HTML, CSS, JavaScript, React, Next.js,
+            Node.js and PostgreSQL.
             <br /><br />
-            I have completed Full Stack Web Development training at Oktacon
-            Softwares.
+
+            I have completed Full Stack Web Development training
+            at Oktacon Softwares.
             <br /><br />
-            I enjoy solving programming problems, learning new technologies
-            and creating practical projects.
+
+            I enjoy solving programming problems, learning new
+            technologies and creating practical projects.
             <br /><br />
-            My goal is to start my career in the IT industry and become a
-            skilled software developer.
+
+            My goal is to start my career in the IT industry and
+            become a skilled software developer.
           </p>
         </div>
       </section>
@@ -208,8 +215,8 @@ export default function Home() {
         </h2>
 
         <p>
-          Technologies and tools I am learning and using to develop modern web
-          applications.
+          Technologies and tools I am learning and using to develop
+          modern web applications.
         </p>
 
         <div className="grid">
@@ -264,22 +271,22 @@ export default function Home() {
           <h3>Oktacon Softwares</h3>
 
           <p>
-            Completed Full Stack Web Development training covering frontend
-            and backend technologies.
+            Completed Full Stack Web Development training covering
+            frontend and backend technologies.
           </p>
 
           <br />
 
           <p>
-            Learned HTML5, CSS3, JavaScript, React.js, Next.js, Node.js and
-            PostgreSQL.
+            Learned HTML5, CSS3, JavaScript, React.js, Next.js,
+            Node.js and PostgreSQL.
           </p>
 
           <br />
 
           <p>
-            Gained foundational knowledge of REST API integration, database
-            management and Git/GitHub.
+            Gained foundational knowledge of REST API integration,
+            database management and Git/GitHub.
           </p>
         </div>
       </section>
@@ -300,19 +307,25 @@ export default function Home() {
             >
               <div className="project-icon">🏆</div>
 
+              {certificate.type === "image" && (
+                <a
+                  href={`${basePath}${certificate.file}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img
+                    src={`${basePath}${certificate.file}`}
+                    alt={`${certificate.title} Certificate`}
+                    className="certificate-preview"
+                  />
+                </a>
+              )}
+
               <h3>{certificate.title}</h3>
 
               <p>{certificate.institute}</p>
 
               <span>{certificate.date}</span>
-
-              {certificate.type === "image" && (
-                <img
-                  src={`${basePath}${certificate.file}`}
-                  alt={`${certificate.title} Certificate`}
-                  className="certificate-preview"
-                />
-              )}
 
               <a
                 className="certificate-link"
@@ -345,23 +358,25 @@ export default function Home() {
           <h3>Aspiring Full Stack Developer</h3>
 
           <p>
-            To begin my professional career in the IT industry as a fresher
-            where I can apply my programming knowledge and technical skills.
+            To begin my professional career in the IT industry as a
+            fresher where I can apply my programming knowledge and
+            technical skills.
           </p>
 
           <br />
 
           <p>
-            I am interested in frontend and backend development. I want to
-            improve my practical knowledge of React, Next.js, Node.js,
-            Express.js and PostgreSQL.
+            I am interested in frontend and backend development.
+            I want to improve my practical knowledge of React,
+            Next.js, Node.js, Express.js and PostgreSQL.
           </p>
 
           <br />
 
           <p>
-            I am enthusiastic about learning new technologies, working with
-            experienced developers and contributing to real-world projects.
+            I am enthusiastic about learning new technologies,
+            working with experienced developers and contributing
+            to real-world projects.
           </p>
         </div>
       </section>
@@ -372,7 +387,9 @@ export default function Home() {
           My Latest <span>Projects</span>
         </h2>
 
-        <p>Some of my learning projects and practical development work.</p>
+        <p>
+          Some of my learning projects and practical development work.
+        </p>
 
         <div className="grid">
           {projects.map((project) => (
@@ -408,12 +425,14 @@ export default function Home() {
         </h2>
 
         <p>
-          I am looking for opportunities to start my career in the IT industry.
-          Feel free to contact me.
+          I am looking for opportunities to start my career in the
+          IT industry. Feel free to contact me.
         </p>
 
         <div className="contact-links">
-          <a href="mailto:rajsavant8448@gmail.com">📧 Email Me</a>
+          <a href="mailto:rajsavant8448@gmail.com">
+            📧 Email Me
+          </a>
 
           <a
             href="https://github.com/rajsavant8448-design"
@@ -423,7 +442,9 @@ export default function Home() {
             GitHub ↗
           </a>
 
-          <a href="tel:+919075982006">📞 Call Me</a>
+          <a href="tel:+919075982006">
+            📞 Call Me
+          </a>
         </div>
 
         <div className="contact-details">
