@@ -43,22 +43,32 @@ const projects = [
 // CERTIFICATIONS
 const certifications = [
   {
+    title: "Full Stack Developer",
+    institute: "Oktacon Softwares",
+    date: "3-Month Training Completion",
+    file: "/Full_Stack_Developer_Certificate.jpg",
+    type: "image",
+  },
+  {
     title: "Core Java",
     institute: "Institute of Coding",
     date: "11 July 2026",
     file: "/Core_Java_Certificate.pdf",
+    type: "pdf",
   },
   {
     title: "C Programming",
     institute: "Institute of Coding",
     date: "7 November 2024",
     file: "/C_Programming_Certificate.pdf",
+    type: "pdf",
   },
   {
     title: "Android Programming",
     institute: "Institute of Coding",
     date: "5 April 2025",
     file: "/Android_Programming_Certificate.pdf",
+    type: "pdf",
   },
 ];
 
@@ -172,24 +182,19 @@ export default function Home() {
           <p>
             I am a fresher and an aspiring Full Stack Developer from Kolhapur,
             Maharashtra.
-            <br />
-            <br />
+            <br /><br />
             I am currently pursuing B.Com in Computer Application and
             developing my technical skills in web development.
-            <br />
-            <br />
+            <br /><br />
             I have learned HTML, CSS, JavaScript, React, Next.js, Node.js and
             PostgreSQL.
-            <br />
-            <br />
+            <br /><br />
             I have completed Full Stack Web Development training at Oktacon
             Softwares.
-            <br />
-            <br />
+            <br /><br />
             I enjoy solving programming problems, learning new technologies
             and creating practical projects.
-            <br />
-            <br />
+            <br /><br />
             My goal is to start my career in the IT industry and become a
             skilled software developer.
           </p>
@@ -300,6 +305,14 @@ export default function Home() {
               <p>{certificate.institute}</p>
 
               <span>{certificate.date}</span>
+
+              {certificate.type === "image" && (
+                <img
+                  src={`${basePath}${certificate.file}`}
+                  alt={`${certificate.title} Certificate`}
+                  className="certificate-preview"
+                />
+              )}
 
               <a
                 className="certificate-link"
