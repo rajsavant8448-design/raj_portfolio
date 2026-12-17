@@ -47,29 +47,25 @@ const certifications = [
     title: "Full Stack Developer",
     institute: "Oktacon Softwares",
     date: "3-Month Training Completion",
-    file: "/Full_Stack_Developer_Certificate.jpg",
-    type: "image",
+    file: "/Oktacon_Full_Stack_Certificate.pdf",
   },
   {
     title: "Core Java",
     institute: "Institute of Coding",
     date: "11 July 2026",
     file: "/Core_Java_Certificate.pdf",
-    type: "pdf",
   },
   {
     title: "C Programming",
     institute: "Institute of Coding",
     date: "7 November 2024",
     file: "/C_Programming_Certificate.pdf",
-    type: "pdf",
   },
   {
     title: "Android Programming",
     institute: "Institute of Coding",
     date: "5 April 2025",
     file: "/Android_Programming_Certificate.pdf",
-    type: "pdf",
   },
 ];
 
@@ -89,6 +85,7 @@ export default function Home() {
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
           <a href="#education">Education</a>
+          <a href="#training">Training</a>
           <a href="#certifications">Certificates</a>
           <a href="#projects">Projects</a>
           <a href="#contact">Contact</a>
@@ -119,7 +116,9 @@ export default function Home() {
           </div>
 
           <div className="hero-content">
-            <p className="welcome">✦ WELCOME TO MY PORTFOLIO</p>
+            <p className="welcome">
+              ✦ WELCOME TO MY PORTFOLIO
+            </p>
 
             <h1>
               Hi, I'm <span>Raj Savant</span>
@@ -300,51 +299,42 @@ export default function Home() {
         <p>Professional certificates and completed courses.</p>
 
         <div className="grid">
-          {certifications.map((certificate) => (
-            <div
-              className="card skill-card certificate-card"
-              key={certificate.title}
-            >
-              <div className="project-icon">🏆</div>
+          {certifications.map((certificate) => {
+            const certificateFile =
+              `${basePath}${certificate.file}`;
 
-              {certificate.type === "image" && (
+            return (
+              <div
+                className="card skill-card certificate-card"
+                key={certificate.title}
+              >
+                <div className="project-icon">🏆</div>
+
+                <h3>{certificate.title}</h3>
+
+                <p>{certificate.institute}</p>
+
+                <span>{certificate.date}</span>
+
                 <a
-                  href={`${basePath}${certificate.file}`}
+                  className="certificate-link"
+                  href={certificateFile}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <img
-                    src={`${basePath}${certificate.file}`}
-                    alt={`${certificate.title} Certificate`}
-                    className="certificate-preview"
-                  />
+                  View Certificate ↗
                 </a>
-              )}
 
-              <h3>{certificate.title}</h3>
-
-              <p>{certificate.institute}</p>
-
-              <span>{certificate.date}</span>
-
-              <a
-                className="certificate-link"
-                href={`${basePath}${certificate.file}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View Certificate ↗
-              </a>
-
-              <a
-                className="certificate-link"
-                href={`${basePath}${certificate.file}`}
-                download
-              >
-                Download Certificate ↓
-              </a>
-            </div>
-          ))}
+                <a
+                  className="certificate-link"
+                  href={certificateFile}
+                  download
+                >
+                  Download Certificate ↓
+                </a>
+              </div>
+            );
+          })}
         </div>
       </section>
 
